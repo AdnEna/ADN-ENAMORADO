@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienda de perfumes</title>
+<meta name="claude:search" content="Tienda online de perfumes con catálogo, buscador, filtros y carrito que envía el pedido por WhatsApp. Diseño en negro, marfil y dorado.">
+<link rel="icon" id="favicon">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="envios" data-c="envios"></p>
+<header class="barra">
+  <a class="marca" href="#inicio"></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu">
+    <a href="#destacados">Destacados</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#comprar">Cómo comprar</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="carrito-btn">Carrito <span id="contador">0</span></button>
+</header>
+<main>
+  <section id="inicio" class="hero">
+    <div>
+      <h1 data-c="eslogan"></h1>
+      <p data-c="presentacion"></p>
+      <a class="btn oro" href="#catalogo">Explorar perfumes</a>
+      <a class="btn" data-wa="Hola, quisiera información sobre sus perfumes.">Escribir por WhatsApp</a>
+    </div>
+    <img class="emblema" src="imagenes/logo.png" alt="">
+  </section>
+  <section id="destacados" class="seccion">
+    <h2>Perfumes destacados</h2>
+    <div class="rejilla" id="lista-destacados"></div>
+  </section>
+  <section id="categorias" class="seccion oscura">
+    <h2>Elige por categoría</h2>
+    <div class="categorias">
+      <button data-cat="hombre">Hombre<small>Maderas y frescura</small></button>
+      <button data-cat="mujer">Mujer<small>Flores y dulzura</small></button>
+      <button data-cat="unisex">Unisex<small>Sin etiquetas</small></button>
+    </div>
+  </section>
+  <section id="catalogo" class="seccion">
+    <h2>Catálogo</h2>
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Buscar perfume o marca" aria-label="Buscar">
+      <select id="categoria" aria-label="Categoría"><option value="">Todas las categorías</option><option value="hombre">Hombre</option><option value="mujer">Mujer</option><option value="unisex">Unisex</option></select>
+      <select id="filtro-marca" aria-label="Marca"><option value="">Todas las marcas</option></select>
+      <select id="orden" aria-label="Ordenar"><option value="">Orden original</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+    </div>
+    <div class="rejilla" id="lista-catalogo" aria-live="polite"></div>
+  </section>
+  <section id="comprar" class="seccion">
+    <h2>Cómo comprar</h2>
+    <ol class="pasos">
+      <li><strong>Elige</strong>Agrega tus perfumes al carrito.</li>
+      <li><strong>Pide</strong>Envía tu pedido por WhatsApp.</li>
+      <li><strong>Paga y recibe</strong>Coordinamos el pago y el envío contigo.</li>
+    </ol>
+    <p class="pagos">Formas de pago: <b>efectivo</b> y <b>transferencia</b>. <span data-c="envios"></span>.</p>
+  </section>
+  <section id="contacto" class="seccion oscura contacto">
+    <h2>Escríbenos</h2>
+    <p data-c="direccion"></p>
+    <p>Tienda en línea. <span data-c="envios"></span>.</p>
+    <p><a id="tel" data-c="telefono"></a></p>
+    <a class="btn oro" data-wa="Hola, quiero hacer una consulta.">Contactar por WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <a class="marca" href="#inicio"></a>
+  <div class="redes">
+    <a data-red="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a>
+    <a data-red="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V8q0-1 1-1h2z"/></svg></a>
+    <a data-red="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 1 1-4-4M14 3q1 5 6 5"/></svg></a>
+    <a data-wa="Hola, quisiera más información." aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.300zM9 8q-1 3 3 6t4 1l-2-2-1 1q-2-1-3-3l1-1-1-2z"/></svg></a>
+  </div>
+  <p>© <span id="anio"></span> <span data-c="nombre"></span></p>
+</footer>
+<a class="flotante" data-wa="Hola, quisiera información." aria-label="Abrir WhatsApp">WhatsApp</a>
+<dialog id="detalle" aria-label="Detalles del perfume"></dialog>
+<dialog id="carrito" aria-labelledby="t-carrito">
+  <button class="cerrar">Cerrar</button>
+  <h2 id="t-carrito">Tu pedido</h2>
+  <ul id="items"></ul>
+  <p class="total">Total: <strong id="total"></strong></p>
+  <a class="btn oro" id="enviar" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+</dialog>
+<div id="aviso" role="status"></div>
+<script src="config.js"></script>
+<script src="productos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
