@@ -1,0 +1,139 @@
+:root{--negro:#0c0a09;--marfil:#f6f2ea;--oro:#b8955a;--humo:#6d655c;--blanco:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:300 1rem/1.6 Jost,system-ui,sans-serif;background:var(--marfil);color:var(--negro)}
+h1,h2,h3,.marca{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.6rem,7vw,5.5rem)}h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:2rem}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.5rem;padding:.8rem 5vw;background:var(--negro);color:var(--marfil)}
+.marca{display:flex;align-items:center;gap:.6rem;font-size:1.3rem}
+.marca img{height:56px;max-width:140px;object-fit:contain}
+.marca em{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--oro);border-radius:50%;color:var(--oro)}
+nav{display:flex;gap:1.5rem;margin-left:auto}nav a:hover{color:var(--oro)}
+.menu-btn{display:none}.carrito-btn span{display:inline-block;min-width:1.6em;border-radius:2em;background:var(--oro);color:var(--negro)}
+.salto{animation:salto .4s}@keyframes salto{50%{transform:scale(1.5)}}
+.hero{min-height:85vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:2rem;padding:4rem 8vw;background:radial-gradient(circle at 75% 50%,#3a2c18,var(--negro) 55%);color:var(--marfil)}
+.hero p{margin:1.5rem 0 2rem;max-width:32rem;font-size:1.15rem}
+.frasco{position:relative;justify-self:center;width:min(250px,65vw);height:340px;margin-top:70px;border:1px solid #d8bd8a;border-radius:22px 22px 40px 40px;display:grid;place-items:center;animation:flotar 6s ease-in-out infinite}
+.frasco b{position:absolute;inset:35% 10px 10px;border-radius:8px 8px 32px 32px;background:linear-gradient(120deg,#8a6a34,#e2c68f,#7b5c2a);opacity:.85}
+.frasco i{position:absolute;bottom:100%;width:90px;height:70px;background:linear-gradient(90deg,#8a6a34,#f0dcae,#8a6a34);border-radius:6px}
+.frasco span{position:relative;font:1.4rem "Cormorant Garamond",serif;text-align:center;padding:1rem;color:var(--negro)}
+.emblema{justify-self:center;width:min(440px,100%);border-radius:50%;animation:flotar 6s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-14px)}}
+.btn{display:inline-block;padding:.75rem 1.5rem;margin:0 .4rem .6rem 0;border:1px solid currentColor;text-align:center;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0003}
+.oro{background:var(--oro);border-color:var(--oro);color:var(--negro)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seccion{padding:5rem 6vw}.oscura{background:var(--negro);color:var(--marfil)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2rem}
+.tarjeta{display:flex;flex-direction:column;background:var(--blanco);padding:1rem;transition:opacity .6s,transform .6s,box-shadow .3s}
+.tarjeta:hover{box-shadow:0 16px 40px #0002;transform:translateY(-5px)}
+.foto{width:100%;aspect-ratio:4/5;object-fit:contain;background:#eee8dc;transition:transform .4s}.tarjeta:hover .foto{transform:scale(1.03)}
+.tarjeta h3{font-size:1.4rem;margin-top:.8rem}.gris{color:var(--humo)}.precio{font-size:1.3rem;font-weight:500}
+.acciones{display:flex;flex-direction:column;margin-top:auto}.acciones .btn{margin:.4rem 0 0}
+.categorias{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.categorias button{border:1px solid var(--oro);padding:3rem 1rem;font:2rem "Cormorant Garamond",serif;transition:.3s}
+.categorias small{display:block;font:300 1rem Jost,sans-serif}.categorias button:hover{background:var(--oro);color:var(--negro)}
+.filtros{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2rem}
+.filtros>*{flex:1 1 180px;padding:.8rem;border:1px solid #c9bfae;background:var(--blanco)}
+.contacto{text-align:center}.contacto .btn{margin-top:1.5rem}
+footer{display:grid;justify-items:center;gap:1.2rem;padding:3rem 1rem 6rem;background:var(--negro);color:var(--marfil);border-top:1px solid #b8955a55}
+.redes{display:flex;gap:1rem}.redes a{padding:.7rem;border:1px solid var(--oro);border-radius:50%;transition:.25s}
+.redes a:hover{background:var(--oro);color:var(--negro)}
+.redes svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.flotante{position:fixed;right:1rem;bottom:1rem;z-index:6;padding:.8rem 1.2rem;border-radius:3rem;background:#1f8f4e;color:#fff;font-weight:500;box-shadow:0 6px 20px #0004}
+dialog{margin:auto;width:min(720px,94vw);max-height:90vh;padding:1.5rem;border:0;background:var(--marfil);color:var(--negro)}
+dialog::backdrop{background:#000a}dialog[open]{animation:entrar .3s}
+@keyframes entrar{from{opacity:0;transform:translateY(20px)}}
+#carrito{margin:0 0 0 auto;width:min(420px,100vw);height:100%;max-height:100%}
+#detalle .cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.cerrar{float:right;text-decoration:underline}
+#items{list-style:none;clear:both}#items li{padding:.8rem 0;border-bottom:1px solid #c9bfae}
+#items button{padding:0 .7rem;border:1px solid #c9bfae;margin:0 .3rem}.total{font-size:1.3rem;margin:1rem 0}
+#aviso{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);z-index:9;background:var(--negro);color:var(--marfil);padding:.7rem 1.2rem;opacity:0;pointer-events:none;transition:opacity .3s}
+#aviso.ver{opacity:1}
+.oculto{opacity:0;transform:translateY(30px)}
+@media(max-width:760px){
+ .barra{gap:.8rem}.marca{font-size:1.05rem}.menu-btn{display:block;margin-left:auto}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:1.5rem;background:var(--negro)}nav.abierto{display:flex}
+ .hero,.categorias,#detalle .cuerpo{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.oculto{opacity:1;transform:none}}
+
+/* ---------- Tema oscuro elegante ---------- */
+:root{--negro:#080706;--marfil:#f3ecdf;--oro:#d4af6a;--humo:#b3a999;--panel:#15120f;--linea:#d4af6a40}
+body{background:var(--negro);color:var(--marfil)}
+h1,h2{letter-spacing:.01em}
+h2{text-align:center;margin-bottom:3rem}
+h2::after{content:"";display:block;width:70px;height:1px;margin:1rem auto 0;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.envios{text-align:center;padding:.45rem 1rem;font-size:.9rem;background:linear-gradient(90deg,#9c7536,#efd9a2,#9c7536);color:#080706;font-weight:500}
+.barra{background:#080706cc;backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+.hero{min-height:88vh;background:radial-gradient(ellipse at 78% 45%,#4a37193d,transparent 60%),var(--negro)}
+.hero h1{font-weight:500}.hero p{color:var(--humo)}
+.emblema{filter:drop-shadow(0 0 45px #d4af6a55)}
+.btn{border-radius:3rem;border-color:var(--linea);color:var(--marfil)}
+.btn:hover{border-color:var(--oro);box-shadow:0 8px 28px #d4af6a30}
+.oro{background:linear-gradient(120deg,#b98d45,#f1dca6,#b98d45);color:#080706;font-weight:500}
+.seccion{padding:6rem 6vw}
+.oscura{background:linear-gradient(#100d0a,#0b0908);border-block:1px solid var(--linea)}
+.rejilla{grid-template-columns:repeat(auto-fill,minmax(260px,330px));justify-content:center}
+.tarjeta{background:var(--panel);border:1px solid var(--linea);border-radius:20px}
+.tarjeta:hover{border-color:var(--oro);box-shadow:0 20px 50px #d4af6a24}
+.foto{background:radial-gradient(circle,#2a2218,#100d0a);border-radius:12px}
+.precio{color:var(--oro);font-size:1.45rem}
+.categorias button{border-color:var(--linea);border-radius:20px;background:radial-gradient(circle at 50% 0,#d4af6a22,transparent 70%)}
+.categorias button:hover{background:var(--oro);transform:translateY(-4px)}
+.filtros>*{background:var(--panel);border-color:var(--linea);border-radius:3rem;padding:.8rem 1.2rem;color-scheme:dark}
+dialog{background:var(--panel);color:var(--marfil);border:1px solid var(--linea);border-radius:20px}
+#items li,#items button{border-color:var(--linea)}
+#aviso{border:1px solid var(--oro);border-radius:3rem}
+@media(max-width:760px){.seccion{padding:4rem 6vw}.hero{text-align:center;padding:3rem 6vw}.emblema{order:-1;width:min(300px,80vw)}}
+
+/* ---------- Animaciones ---------- */
+.envios{background-size:200% 100%;animation:brillo 6s linear infinite}
+@keyframes brillo{to{background-position:200% 0}}
+.hero{position:relative;overflow:hidden}
+.hero>div{position:relative;z-index:1}
+.hero>div>*{animation:subir .9s both}.hero p{animation-delay:.2s}.hero .btn{animation-delay:.4s}
+@keyframes subir{from{opacity:0;transform:translateY(35px)}}
+.hero h1{background:linear-gradient(100deg,#f3ecdf 35%,#d4af6a 50%,#f3ecdf 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:subir .9s both,texto 7s linear 1s infinite}
+@keyframes texto{from{background-position:100% 0}to{background-position:-150% 0}}
+.hero>.emblema{animation:flotar 6s ease-in-out infinite,resplandor 4s ease-in-out infinite}
+@keyframes resplandor{50%{filter:drop-shadow(0 0 75px #d4af6a99)}}
+.chispa{position:absolute;bottom:-10px;border-radius:50%;background:#f1dca6;box-shadow:0 0 8px #d4af6a;pointer-events:none;animation:elevar linear infinite}
+@keyframes elevar{10%,70%{opacity:.8}to{transform:translateY(-90vh);opacity:0}}
+.tarjeta{position:relative;overflow:hidden}
+.tarjeta::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#ffffff2e 50%,transparent 60%);transform:translateX(-120%);transition:transform .8s}
+.tarjeta:hover::after,.tarjeta:active::after{transform:translateX(120%)}
+.flotante{animation:pulso 2.2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 #1f8f4eaa}70%,100%{box-shadow:0 0 0 16px #1f8f4e00}}
+@media(prefers-reduced-motion:reduce){.chispa{display:none}.hero h1{color:var(--marfil)}}
+
+/* ---------- Tarjetas más vistosas ---------- */
+.tarjeta h3{font-size:1.65rem;font-weight:700;text-align:center;line-height:1.15;margin-top:1rem}
+#detalle h2{font-weight:700;text-align:left}#detalle h2::after{margin-left:0}
+.tarjeta{text-align:center;background:linear-gradient(170deg,#1d1813,#0f0d0b)}
+.foto{background:#fff}
+.casa{color:var(--oro);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:500;margin-top:.3rem}
+.chips{display:flex;justify-content:center;gap:.4rem;margin:.5rem 0;font-size:.8rem;text-transform:capitalize}
+.chips span{border:1px solid var(--linea);border-radius:2rem;padding:0 .7rem}
+.precio{font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:700;margin:.2rem 0 .4rem}
+#lista-destacados{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 20px;scrollbar-color:var(--oro) transparent}
+#lista-destacados .tarjeta{flex:0 0 min(300px,78vw);scroll-snap-align:center}
+@media(max-width:760px){
+ #lista-catalogo{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ #lista-catalogo .tarjeta{padding:.6rem;font-size:.82rem;border-radius:14px}
+ #lista-catalogo h3{font-size:1.2rem}
+ #lista-catalogo .precio{font-size:1.45rem}
+ #lista-catalogo .btn{padding:.55rem .3rem;font-size:.8rem}
+}
+.chips{text-transform:none}.chips span+span{text-transform:capitalize}
+@media(max-width:760px){#lista-catalogo .tarjeta .precio+p{display:none}}
+
+/* ---------- Cómo comprar ---------- */
+.pasos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:900px;margin:auto;text-align:center}
+.pasos li{counter-increment:p;padding:1.8rem 1rem;border:1px solid var(--linea);border-radius:20px;background:var(--panel)}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:46px;height:46px;margin:0 auto .8rem;border:1px solid var(--oro);border-radius:50%;color:var(--oro);font-size:1.3rem}
+.pasos strong{display:block;font:700 1.5rem "Cormorant Garamond",serif}
+.pagos{text-align:center;margin-top:1.8rem}.pagos b{color:var(--oro);font-weight:500}
